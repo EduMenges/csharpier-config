@@ -37,6 +37,49 @@ internal sealed class CSharpFormatterTests
     }
 
     [Test]
+    public async Task Format_Should_Keep_Else_Catch_And_Finally_On_Same_Line_As_Close_Brace()
+    {
+        var code = """
+            if (one) {
+                return;
+            } else if (two) {
+                return;
+            } // comment
+            else {
+                return;
+            }
+
+            if (one)
+                return;
+            else
+                return;
+
+            try {
+                return;
+            } catch (Exception) {
+                return;
+            } catch {
+                return;
+            } finally {
+                return;
+            }
+
+            """.ReplaceLineEndings("\n");
+        var result = await CSharpFormatter.FormatAsync(
+            code,
+            new PrinterOptions(Formatter.CSharp, XmlWhitespaceSensitivity.Strict)
+            {
+                NewLineBeforeOpenBrace = false,
+                NewLineBeforeElse = false,
+                NewLineBeforeCatch = false,
+                NewLineBeforeFinally = false,
+            }
+        );
+
+        result.Code.Should().Be(code);
+    }
+
+    [Test]
     public void Format_Should_Measure_Regular_Characters()
     {
         var code = """

@@ -34,6 +34,9 @@ internal class PrinterOptions(
         xmlWhitespaceSensitivity;
 
     public bool NewLineBeforeOpenBrace { get; set; } = true;
+    public bool NewLineBeforeElse { get; set; } = true;
+    public bool NewLineBeforeCatch { get; set; } = true;
+    public bool NewLineBeforeFinally { get; set; } = true;
 
     public const int WidthUsedByTests = 100;
 

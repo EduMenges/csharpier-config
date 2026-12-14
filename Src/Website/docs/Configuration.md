@@ -175,6 +175,9 @@ indent_style = space
 indent_size = 4
 max_line_length = 100
 csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
 
 [*.{config,csproj,props,slnx,targets,xaml,xml}]
 indent_style = space
@@ -184,6 +187,7 @@ max_line_length = 100
 
 The `csharp_new_line_before_*` options are only available in an `.editorconfig`
 - `csharp_new_line_before_open_brace` - `all` (default) or `none`. A list of constructs such as `methods, types` is not supported and is treated as `all`.
+- `csharp_new_line_before_else`, `csharp_new_line_before_catch`, `csharp_new_line_before_finally` - `true` (default) or `false`.
 
 Formatting non-standard file extensions using csharpier can be accomplished with the `csharpier_formatter` option
 ```ini

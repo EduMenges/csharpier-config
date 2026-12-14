@@ -62,6 +62,9 @@ internal class EditorConfigSections
         }
 
         printerOptions.NewLineBeforeOpenBrace = resolvedConfiguration.NewLineBeforeOpenBrace;
+        printerOptions.NewLineBeforeElse = resolvedConfiguration.NewLineBeforeElse;
+        printerOptions.NewLineBeforeCatch = resolvedConfiguration.NewLineBeforeCatch;
+        printerOptions.NewLineBeforeFinally = resolvedConfiguration.NewLineBeforeFinally;
 
         return printerOptions;
     }
@@ -76,6 +79,9 @@ internal class EditorConfigSections
         public XmlWhitespaceSensitivity? XmlWhitespaceSensitivity { get; set; }
         public string? Formatter { get; }
         public bool NewLineBeforeOpenBrace { get; }
+        public bool NewLineBeforeElse { get; }
+        public bool NewLineBeforeCatch { get; }
+        public bool NewLineBeforeFinally { get; }
 
         public ResolvedConfiguration(List<Section> sections)
         {
@@ -140,6 +146,9 @@ internal class EditorConfigSections
             // csharp_new_line_before_open_brace can also be a list of the constructs that get a new line,
             // that isn't supported so anything besides none results in the default of a new line everywhere
             this.NewLineBeforeOpenBrace = !IsValue(o => o.NewLineBeforeOpenBrace, "none");
+            this.NewLineBeforeElse = !IsValue(o => o.NewLineBeforeElse, "false");
+            this.NewLineBeforeCatch = !IsValue(o => o.NewLineBeforeCatch, "false");
+            this.NewLineBeforeFinally = !IsValue(o => o.NewLineBeforeFinally, "false");
 
             bool IsValue(Func<Section, string?> getValue, string value)
             {

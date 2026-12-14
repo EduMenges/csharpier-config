@@ -20,6 +20,9 @@ internal class Section(SectionData section, string directory)
         section.Keys["csharpier_xml_whitespace_sensitivity"];
     public string? NewLineBeforeOpenBrace { get; } =
         section.Keys["csharp_new_line_before_open_brace"];
+    public string? NewLineBeforeElse { get; } = section.Keys["csharp_new_line_before_else"];
+    public string? NewLineBeforeCatch { get; } = section.Keys["csharp_new_line_before_catch"];
+    public string? NewLineBeforeFinally { get; } = section.Keys["csharp_new_line_before_finally"];
 
     public bool IsMatch(string fileName, bool ignoreDirectory)
     {

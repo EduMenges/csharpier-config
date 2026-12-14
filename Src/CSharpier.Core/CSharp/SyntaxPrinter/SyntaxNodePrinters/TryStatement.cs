@@ -13,12 +13,16 @@ internal static class TryStatement
         docs.Add(AttributeLists.Print(node, node.AttributeLists, context));
         docs.Add(Token.Print(node.TryKeyword, context));
         docs.Add(Block.Print(node.Block, context));
-        docs.Add(node.Catches.Any() ? Doc.HardLine : Doc.Null);
-        docs.Add(Doc.Join(Doc.HardLine, node.Catches, CatchClause.Print, context));
+        Doc beforeCatch = context.Options.NewLineBeforeCatch ? Doc.HardLine : " ";
+        docs.Add(node.Catches.Any() ? beforeCatch : Doc.Null);
+        docs.Add(Doc.Join(beforeCatch, node.Catches, CatchClause.Print, context));
 
         if (node.Finally != null)
         {
-            docs.Add(Doc.HardLine, FinallyClause.Print(node.Finally, context));
+            docs.Add(
+                context.Options.NewLineBeforeFinally ? Doc.HardLine : " ",
+                FinallyClause.Print(node.Finally, context)
+            );
         }
         return Doc.Concat(docs);
     }

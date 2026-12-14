@@ -378,12 +378,18 @@ overrides:
             """
             [*]
             csharp_new_line_before_open_brace = none
+            csharp_new_line_before_else = false
+            csharp_new_line_before_catch = false
+            csharp_new_line_before_finally = false
             """
         );
 
         var result = await context.CreateProviderAndGetOptionsFor(".", "./test.cs");
 
         result.NewLineBeforeOpenBrace.Should().BeFalse();
+        result.NewLineBeforeElse.Should().BeFalse();
+        result.NewLineBeforeCatch.Should().BeFalse();
+        result.NewLineBeforeFinally.Should().BeFalse();
     }
 
     [Test]
@@ -392,6 +398,9 @@ overrides:
         """
         [*]
         csharp_new_line_before_open_brace = all
+        csharp_new_line_before_else = true
+        csharp_new_line_before_catch = true
+        csharp_new_line_before_finally = true
         """
     )]
     [Arguments(
@@ -408,6 +417,9 @@ overrides:
         var result = await context.CreateProviderAndGetOptionsFor(".", "./test.cs");
 
         result.NewLineBeforeOpenBrace.Should().BeTrue();
+        result.NewLineBeforeElse.Should().BeTrue();
+        result.NewLineBeforeCatch.Should().BeTrue();
+        result.NewLineBeforeFinally.Should().BeTrue();
     }
 
     [Test]
