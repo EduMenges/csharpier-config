@@ -370,6 +370,47 @@ overrides:
     }
 
     [Test]
+    public async Task Should_Support_EditorConfig_New_Line_Options()
+    {
+        var context = new TestContext();
+        context.WhenAFileExists(
+            "./.editorconfig",
+            """
+            [*]
+            csharp_new_line_before_open_brace = none
+            """
+        );
+
+        var result = await context.CreateProviderAndGetOptionsFor(".", "./test.cs");
+
+        result.NewLineBeforeOpenBrace.Should().BeFalse();
+    }
+
+    [Test]
+    [Arguments("[*]")]
+    [Arguments(
+        """
+        [*]
+        csharp_new_line_before_open_brace = all
+        """
+    )]
+    [Arguments(
+        """
+        [*]
+        csharp_new_line_before_open_brace = methods, types
+        """
+    )]
+    public async Task Should_Default_EditorConfig_New_Line_Options_To_New_Lines(string contents)
+    {
+        var context = new TestContext();
+        context.WhenAFileExists("./.editorconfig", contents);
+
+        var result = await context.CreateProviderAndGetOptionsFor(".", "./test.cs");
+
+        result.NewLineBeforeOpenBrace.Should().BeTrue();
+    }
+
+    [Test]
     public async Task Should_Support_EditorConfig_With_Comments()
     {
         var context = new TestContext();

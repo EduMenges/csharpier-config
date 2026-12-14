@@ -11,15 +11,20 @@ internal static class InitializerExpression
         CSharpPrintingContext context
     )
     {
-        return node != null ? Doc.Concat(Doc.Line, Print(node, context)) : Doc.Null;
+        return node != null
+            ? Doc.Concat(
+                context.BeforeOpenBrace(node.OpenBraceToken, Doc.Line),
+                Print(node, context)
+            )
+            : Doc.Null;
     }
 
     public static Doc Print(InitializerExpressionSyntax node, CSharpPrintingContext context)
     {
-        Doc separator = node.Parent
+        var separator = node.Parent
             is AssignmentExpressionSyntax
                 or EqualsValueClauseSyntax { Parent: not PropertyDeclarationSyntax }
-            ? Doc.Line
+            ? context.BeforeOpenBrace(node.OpenBraceToken, Doc.Line)
             : Doc.Null;
 
         var alwaysBreak =

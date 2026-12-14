@@ -36,7 +36,9 @@ internal static class ParenthesizedLambdaExpression
         if (node.Body is BlockSyntax block)
         {
             return Doc.Concat(
-                block.Statements.Count > 0 ? Doc.HardLine : " ",
+                block.Statements.Count > 0
+                    ? context.BeforeOpenBrace(block.OpenBraceToken, Doc.HardLine)
+                    : " ",
                 Block.Print(block, context)
             );
         }

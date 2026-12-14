@@ -5,7 +5,22 @@ namespace CSharpier.Core.CSharp.SyntaxPrinter;
 
 internal class CSharpPrintingContext : BasePrintingContext
 {
+    public required PrinterOptions Options { get; init; }
     public PrintingContextState State { get; } = new();
+
+    /// <summary>
+    /// What to print between an open brace and whatever precedes it. <paramref name="newLine"/> is what
+    /// gets printed when the open brace goes on its own line, which is always the case next to a comment.
+    /// </summary>
+    public Doc BeforeOpenBrace(SyntaxToken openBrace, Doc newLine)
+    {
+        return
+            this.Options.NewLineBeforeOpenBrace
+            || openBrace.LeadingTrivia.AnyCommentOrDirective()
+            || openBrace.GetPreviousToken().TrailingTrivia.AnyComment()
+            ? newLine
+            : " ";
+    }
 
     public CSharpPrintingContext WithTrailingComma(SyntaxTrivia syntaxTrivia, Doc doc)
     {

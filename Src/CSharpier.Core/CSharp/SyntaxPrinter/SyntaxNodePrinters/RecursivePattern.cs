@@ -16,6 +16,24 @@ internal static class RecursivePattern
         return Print(node, true, context);
     }
 
+    /// <summary>
+    /// What to print before a pattern that has no type, which starts with either a paren or a brace.
+    /// </summary>
+    public static Doc SeparatorBeforeUntyped(
+        RecursivePatternSyntax node,
+        CSharpPrintingContext context
+    )
+    {
+        return
+            node
+                is {
+                    PositionalPatternClause: null,
+                    PropertyPatternClause.OpenBraceToken: var openBrace
+                }
+            ? context.BeforeOpenBrace(openBrace, Doc.Line)
+            : Doc.Line;
+    }
+
     private static Doc Print(
         RecursivePatternSyntax node,
         bool includeType,
@@ -73,7 +91,10 @@ internal static class RecursivePattern
                 Doc.Group(
                     node.Type != null
                     && !node.PropertyPatternClause.OpenBraceToken.LeadingTrivia.AnyCommentOrDirective()
-                        ? Doc.Line
+                        ? context.BeforeOpenBrace(
+                            node.PropertyPatternClause.OpenBraceToken,
+                            Doc.Line
+                        )
                         : Doc.Null,
                     Token.Print(node.PropertyPatternClause.OpenBraceToken, context),
                     Doc.Indent(

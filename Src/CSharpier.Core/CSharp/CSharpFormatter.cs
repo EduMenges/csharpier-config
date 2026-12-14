@@ -148,7 +148,11 @@ public static class CSharpFormatter
         try
         {
             var lineEnding = PrinterOptions.GetLineEnding(syntaxTree.ToString(), printerOptions);
-            var printingContext = new CSharpPrintingContext { LineEnding = lineEnding };
+            var printingContext = new CSharpPrintingContext
+            {
+                LineEnding = lineEnding,
+                Options = printerOptions,
+            };
             var document = Node.Print(rootNode, printingContext);
             var formattedCode = DocPrinter.DocPrinter.Print(document, printerOptions, lineEnding);
             var reorderedModifiers = printingContext.State.ReorderedModifiers;
@@ -166,7 +170,11 @@ public static class CSharpFormatter
                     return result;
                 }
 
-                var formattingContext2 = new CSharpPrintingContext { LineEnding = lineEnding };
+                var formattingContext2 = new CSharpPrintingContext
+                {
+                    LineEnding = lineEnding,
+                    Options = printerOptions,
+                };
                 document = Node.Print(
                     await syntaxTree.GetRootAsync(cancellationToken),
                     formattingContext2

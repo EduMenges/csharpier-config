@@ -65,7 +65,11 @@ public string Example
         return CSharpierIgnore
             .PrintWithoutFormatting(
                 code,
-                new CSharpPrintingContext { LineEnding = Environment.NewLine }
+                new CSharpPrintingContext
+                {
+                    LineEnding = Environment.NewLine,
+                    Options = new PrinterOptions(Formatter.CSharp, XmlWhitespaceSensitivity.Strict),
+                }
             )
             .ReplaceLineEndings("\n");
     }

@@ -35,6 +35,7 @@ public class BaseTest
                 var useTabs = fileNameWithoutExtension.EndsWith("_Tabs", StringComparison.Ordinal);
                 var directoryName = file.Directory!.Name;
                 var xmlWhitespaceSensitivity = XmlWhitespaceSensitivity.Strict;
+                var newLineBeforeOpenBrace = true;
                 if (directoryName.Contains('_'))
                 {
                     var parts = directoryName.Split('_');
@@ -42,6 +43,7 @@ public class BaseTest
                     xmlWhitespaceSensitivity = parts[1] is "ignore"
                         ? XmlWhitespaceSensitivity.Ignore
                         : XmlWhitespaceSensitivity.Strict;
+                    newLineBeforeOpenBrace = parts[1] is not "sameLineBraces";
                 }
 
                 var formatter = directoryName switch
@@ -56,6 +58,7 @@ public class BaseTest
                 {
                     UseTabs = useTabs,
                     Width = PrinterOptions.WidthUsedByTests,
+                    NewLineBeforeOpenBrace = newLineBeforeOpenBrace,
                 };
 
                 context.AddTest(

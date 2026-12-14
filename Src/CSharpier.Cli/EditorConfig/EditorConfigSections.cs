@@ -61,6 +61,8 @@ internal class EditorConfigSections
             printerOptions.XmlWhitespaceSensitivity = xmlWhitespaceSensitivity;
         }
 
+        printerOptions.NewLineBeforeOpenBrace = resolvedConfiguration.NewLineBeforeOpenBrace;
+
         return printerOptions;
     }
 
@@ -73,6 +75,7 @@ internal class EditorConfigSections
         public EndOfLine? EndOfLine { get; }
         public XmlWhitespaceSensitivity? XmlWhitespaceSensitivity { get; set; }
         public string? Formatter { get; }
+        public bool NewLineBeforeOpenBrace { get; }
 
         public ResolvedConfiguration(List<Section> sections)
         {
@@ -133,6 +136,19 @@ internal class EditorConfigSections
             }
 
             this.Formatter = sections.LastOrDefault(o => o.Formatter is not null)?.Formatter;
+
+            // csharp_new_line_before_open_brace can also be a list of the constructs that get a new line,
+            // that isn't supported so anything besides none results in the default of a new line everywhere
+            this.NewLineBeforeOpenBrace = !IsValue(o => o.NewLineBeforeOpenBrace, "none");
+
+            bool IsValue(Func<Section, string?> getValue, string value)
+            {
+                return string.Equals(
+                    sections.Select(getValue).LastOrDefault(o => o != null),
+                    value,
+                    StringComparison.OrdinalIgnoreCase
+                );
+            }
         }
     }
 }

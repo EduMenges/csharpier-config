@@ -11,8 +11,9 @@ internal static class BaseExpressionColon
             Node.Print(node.Expression, context),
             Token.PrintWithSuffix(
                 node.ColonToken,
-                node.Parent is SubpatternSyntax { Pattern: RecursivePatternSyntax { Type: null } }
-                    ? Doc.Line
+                node.Parent
+                    is SubpatternSyntax { Pattern: RecursivePatternSyntax { Type: null } pattern }
+                    ? RecursivePattern.SeparatorBeforeUntyped(pattern, context)
                     : " ",
                 context
             )

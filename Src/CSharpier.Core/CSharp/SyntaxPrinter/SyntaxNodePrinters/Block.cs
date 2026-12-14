@@ -40,13 +40,16 @@ internal static class Block
             DocUtilities.RemoveInitialDoubleHardLine(innerDoc);
         }
 
+        var beforeOpenBrace = node.Parent switch
+        {
+            ParenthesizedLambdaExpressionSyntax or BlockSyntax or GlobalStatementSyntax => Doc.Null,
+            // the block is a regular statement here, it doesn't belong to the case label
+            SwitchSectionSyntax { Statements.Count: > 1 } => Doc.Line,
+            _ => context.BeforeOpenBrace(node.OpenBraceToken, Doc.Line),
+        };
+
         var result = Doc.Group(
-            node.Parent
-                is ParenthesizedLambdaExpressionSyntax
-                    or BlockSyntax
-                    or GlobalStatementSyntax
-                ? Doc.Null
-                : Doc.Line,
+            beforeOpenBrace,
             Token.Print(node.OpenBraceToken, context),
             node.Statements.Count == 0 ? " " : Doc.Concat(innerDoc, statementSeparator),
             Token.Print(node.CloseBraceToken, context)

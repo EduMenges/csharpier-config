@@ -1,0 +1,79 @@
+if (one) {
+    return;
+}
+else if (two) {
+    return;
+}
+else {
+    return;
+}
+
+if (one) // comment
+{
+    return;
+}
+// comment
+else {
+    return;
+}
+
+if (
+    someLongCondition______________________________________
+    && someOtherLongCondition______________________________________
+) {
+    return;
+}
+
+try {
+    return;
+}
+catch (Exception ex) when (ex is InvalidOperationException) {
+    return;
+}
+catch {
+    return;
+}
+finally {
+    return;
+}
+
+for (var x = 0; x < 1; x++) {
+    return;
+}
+
+foreach (var x in y) {
+    return;
+}
+
+while (true) {
+    return;
+}
+
+do {
+    return;
+} while (true);
+
+using (var x = y) {
+    return;
+}
+
+lock (x) {
+    return;
+}
+
+switch (x) {
+    case 1: {
+        return;
+    }
+    case 2:
+        {
+            DoSomething();
+        }
+        break;
+    default:
+        return;
+}
+
+{
+    return;
+}

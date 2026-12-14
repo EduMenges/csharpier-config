@@ -161,7 +161,7 @@ internal static class BaseTypeDeclaration
             DocUtilities.RemoveInitialDoubleHardLine(membersContent);
 
             docs.Add(
-                Doc.HardLine,
+                context.BeforeOpenBrace(node.OpenBraceToken, Doc.HardLine),
                 Token.Print(node.OpenBraceToken, context),
                 membersContent,
                 Doc.HardLine,
@@ -177,7 +177,7 @@ internal static class BaseTypeDeclaration
                 : " ";
 
             docs.Add(
-                separator,
+                context.BeforeOpenBrace(node.OpenBraceToken, separator),
                 Token.Print(node.OpenBraceToken, context),
                 separator,
                 Token.Print(node.CloseBraceToken, context)

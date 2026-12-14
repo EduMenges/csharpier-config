@@ -10,7 +10,11 @@ internal static class WithExpression
         return Doc.Concat(
             Node.Print(node.Expression, context),
             " ",
-            Token.PrintWithSuffix(node.WithKeyword, Doc.Line, context),
+            Token.PrintWithSuffix(
+                node.WithKeyword,
+                context.BeforeOpenBrace(node.Initializer.OpenBraceToken, Doc.Line),
+                context
+            ),
             Node.Print(node.Initializer, context)
         );
     }

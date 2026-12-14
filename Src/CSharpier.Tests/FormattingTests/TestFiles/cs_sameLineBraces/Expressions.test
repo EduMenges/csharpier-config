@@ -1,0 +1,76 @@
+var objectInitializer = new SomeObject {
+    One = 1,
+    Two = 2,
+    Three = 3,
+};
+
+var implicitObjectInitializer = new() {
+    One = 1,
+    Two = 2,
+    Three = new SomeObject(1) { One = 1 },
+};
+
+var anonymousObject = new {
+    One = 1,
+    Two = 2,
+    Three = 3,
+};
+
+var fitsOnOneLine = new SomeObject { One = 1, Two = 2 };
+
+var array = new[] {
+    "someLongValue______________________________________",
+    "someOtherLongValue______________________________________",
+};
+
+int[][] jagged = {
+    { 1 },
+    { 2, 3 },
+};
+
+var withExpression = someRecord with {
+    SomeLongProperty______________________ = 1,
+    SomeOtherLongProperty______________________ = 2,
+};
+
+var switchExpression = x switch {
+    1 => "one",
+    _ => "other",
+};
+
+CallMethod(x => {
+    return x;
+});
+
+CallMethod(x, (y, z) => {
+    return y;
+});
+
+CallMethod(
+    delegate(int x) {
+        return x;
+    }
+);
+
+CallMethod(() => { });
+
+if (
+    someValue is {
+        SomeLongProperty______________________: true,
+        SomeOtherLongProperty______________________: {
+            SomeLongProperty______________________: true,
+            SomeOtherLongProperty______________________: true
+        }
+    }
+) {
+    return;
+}
+
+if (
+    someValue is SomeType {
+        SomeLongProperty______________________: true,
+        SomeOtherLongProperty______________________: true
+    }
+) {
+    return;
+}

@@ -40,7 +40,7 @@ internal static class IsPatternExpression
                 Node.Print(node.Expression, context),
                 " ",
                 Token.Print(node.IsKeyword, context),
-                Doc.Line,
+                RecursivePattern.SeparatorBeforeUntyped(recursivePattern, context),
                 RecursivePattern.Print(recursivePattern, context)
             );
         }

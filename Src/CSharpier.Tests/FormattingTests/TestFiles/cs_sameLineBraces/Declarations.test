@@ -1,0 +1,63 @@
+namespace SomeNamespace {
+    public class ClassName<T> : BaseClass
+        where T : new() {
+        private string field;
+
+        public string Property { get; set; }
+
+        public string PropertyWithBodies {
+            get { return field; }
+            set {
+                field = value;
+                OnChanged();
+            }
+        }
+
+        public string this[int index] {
+            get => field;
+        }
+
+        public event EventHandler Event {
+            add { }
+            remove { }
+        }
+
+        public ClassName(string value)
+            : base(value) {
+            field = value;
+        }
+
+        void EmptyMethod() { }
+
+        void TrailingComment() // comment
+        {
+            return;
+        }
+
+        void LeadingComment()
+        // comment
+        {
+            return;
+        }
+
+        void LongParameters(
+            string someLongParameter______________________,
+            string someOtherLongParameter______________________
+        ) {
+            void LocalFunction() {
+                return;
+            }
+        }
+    }
+
+    enum EnumName {
+        One,
+        Two,
+    }
+
+    class OnlyComment {
+        // comment
+    }
+
+    class Empty { }
+}

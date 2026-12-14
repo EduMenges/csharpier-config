@@ -33,6 +33,8 @@ internal class PrinterOptions(
     public XmlWhitespaceSensitivity XmlWhitespaceSensitivity { get; set; } =
         xmlWhitespaceSensitivity;
 
+    public bool NewLineBeforeOpenBrace { get; set; } = true;
+
     public const int WidthUsedByTests = 100;
 
     internal static string GetLineEnding(string code, PrinterOptions printerOptions)

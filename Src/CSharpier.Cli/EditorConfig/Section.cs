@@ -18,6 +18,8 @@ internal class Section(SectionData section, string directory)
     public string? Formatter { get; } = section.Keys["csharpier_formatter"];
     public string? XmlWhitespaceSensitivity { get; } =
         section.Keys["csharpier_xml_whitespace_sensitivity"];
+    public string? NewLineBeforeOpenBrace { get; } =
+        section.Keys["csharp_new_line_before_open_brace"];
 
     public bool IsMatch(string fileName, bool ignoreDirectory)
     {
