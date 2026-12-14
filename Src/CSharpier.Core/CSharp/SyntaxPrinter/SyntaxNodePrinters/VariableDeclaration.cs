@@ -12,12 +12,14 @@ internal static class VariableDeclaration
             return Doc.Concat(
                 Node.Print(node.Type, context),
                 " ",
-                Doc.Indent(
-                    SeparatedSyntaxList.Print(
-                        node.Variables,
-                        VariableDeclarator.Print,
-                        node.Parent is ForStatementSyntax ? Doc.Line : Doc.HardLine,
-                        context
+                Doc.Group(
+                    Doc.Indent(
+                        SeparatedSyntaxList.Print(
+                            node.Variables,
+                            VariableDeclarator.Print,
+                            Doc.Line,
+                            context
+                        )
                     )
                 )
             );
