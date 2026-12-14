@@ -186,7 +186,7 @@ max_line_length = 100
 ```
 
 The `csharp_new_line_before_*` options are only available in an `.editorconfig`
-- `csharp_new_line_before_open_brace` - `all` (default) or `none`. A list of constructs such as `methods, types` is not supported and is treated as `all`.
+- `csharp_new_line_before_open_brace` - `all` (default) or `none`. A list of constructs such as `methods, types` is not supported and is treated as `all`. This also applies to the `[` of a collection expression.
 - `csharp_new_line_before_else`, `csharp_new_line_before_catch`, `csharp_new_line_before_finally` - `true` (default) or `false`.
 
 Formatting non-standard file extensions using csharpier can be accomplished with the `csharpier_formatter` option

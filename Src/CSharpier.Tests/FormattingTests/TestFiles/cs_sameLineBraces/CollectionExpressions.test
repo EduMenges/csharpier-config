@@ -1,0 +1,58 @@
+class ClassName {
+    private string[] field = [
+        "someLongValue______________________________________",
+        "someOtherLongValue______________________________________",
+    ];
+
+    public string[] Property { get; } = [
+        "someLongValue______________________________________",
+        "someOtherLongValue______________________________________",
+    ];
+
+    public string[] Short { get; } = ["one", "two"];
+
+    public string[] ExpressionBody => [
+        "someLongValue______________________________________",
+        "someOtherLongValue______________________________________",
+    ];
+
+    public string[] ShortExpressionBody() => ["one", "two"];
+
+    public Point[] Return() {
+        return [
+            .. points.Select(p => {
+                return p;
+            }),
+        ];
+    }
+
+    public void Statements() {
+        values = [
+            "someLongValue______________________________________",
+            "someOtherLongValue______________________________________",
+        ];
+
+        var initializer = new SomeObject {
+            One = [
+                "someLongValue______________________________________",
+                "someOtherLongValue______________________________________",
+            ],
+            Two = 2,
+        };
+
+        CallMethod(
+            name: [
+                "someLongValue______________________________________",
+                "someOtherLongValue______________________________________",
+            ]
+        );
+
+        CallMethod([
+            "someLongValue______________________________________",
+            "someOtherLongValue______________________________________",
+        ]);
+
+        return // comment
+        ["one", "two"];
+    }
+}

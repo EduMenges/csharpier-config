@@ -5,27 +5,35 @@ namespace CSharpier.Core.CSharp.SyntaxPrinter.SyntaxNodePrinters;
 
 internal static class CollectionExpression
 {
+    // there is no standard option for brackets, so they follow the one for braces
+    public static bool StaysOnSameLine(ExpressionSyntax node, CSharpPrintingContext context)
+    {
+        return node is CollectionExpressionSyntax && !context.Options.NewLineBeforeOpenBrace;
+    }
+
     public static Doc Print(CollectionExpressionSyntax node, CSharpPrintingContext context)
     {
-        Doc separator = node.Parent
-            is ArgumentSyntax { NameColon: null }
-                or AttributeArgumentSyntax
-                or ArrowExpressionClauseSyntax
-                or CastExpressionSyntax
-                or ExpressionElementSyntax
-                or InitializerExpressionSyntax
-                or LambdaExpressionSyntax
-                or AssignmentExpressionSyntax
-                {
-                    Parent: not (
-                        ObjectCreationExpressionSyntax
-                        or InitializerExpressionSyntax
-                        or ExpressionStatementSyntax
-                    )
-                }
-                or EqualsValueClauseSyntax { Parent: not VariableDeclaratorSyntax }
-            ? Doc.Null
-            : Doc.IfBreak(Doc.Line, Doc.Null);
+        Doc separator =
+            StaysOnSameLine(node, context)
+            || node.Parent
+                is ArgumentSyntax { NameColon: null }
+                    or AttributeArgumentSyntax
+                    or ArrowExpressionClauseSyntax
+                    or CastExpressionSyntax
+                    or ExpressionElementSyntax
+                    or InitializerExpressionSyntax
+                    or LambdaExpressionSyntax
+                    or AssignmentExpressionSyntax
+                    {
+                        Parent: not (
+                            ObjectCreationExpressionSyntax
+                            or InitializerExpressionSyntax
+                            or ExpressionStatementSyntax
+                        )
+                    }
+                    or EqualsValueClauseSyntax { Parent: not VariableDeclaratorSyntax }
+                ? Doc.Null
+                : Doc.IfBreak(Doc.Line, Doc.Null);
 
         var alwaysBreak =
             node.Elements.FirstOrDefault() is ExpressionElementSyntax

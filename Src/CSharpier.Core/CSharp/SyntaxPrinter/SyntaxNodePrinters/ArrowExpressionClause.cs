@@ -7,7 +7,10 @@ internal static class ArrowExpressionClause
 {
     public static Doc Print(ArrowExpressionClauseSyntax node, CSharpPrintingContext context)
     {
-        if (Token.IsMultiLineRawString(node.Expression))
+        if (
+            Token.IsMultiLineRawString(node.Expression)
+            || CollectionExpression.StaysOnSameLine(node.Expression, context)
+        )
         {
             return Doc.Concat(
                 " ",

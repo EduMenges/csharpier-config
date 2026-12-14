@@ -8,7 +8,10 @@ internal static class EqualsValueClause
     public static Doc Print(EqualsValueClauseSyntax node, CSharpPrintingContext context)
     {
         Doc separator = Doc.Line;
-        if (Token.IsMultiLineRawString(node.Value))
+        if (
+            Token.IsMultiLineRawString(node.Value)
+            || CollectionExpression.StaysOnSameLine(node.Value, context)
+        )
         {
             separator = " ";
         }
